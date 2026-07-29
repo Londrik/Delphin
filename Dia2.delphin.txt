@@ -1,0 +1,234 @@
+{ ==============================================================================
+  1. PROGRAMA: CALCULO DE ANO DE NASCIMENTO
+  ==============================================================================
+  CORREÇÕES:
+  - Uma função não pode ficar "solta" antes do 'begin' principal. Ela deve ser 
+    declarada ANTES do bloco principal.
+  - Corrigida a digitação no nome da função (era 'calucaranodenascimento').
+  - Adicionada a chamada da função dentro do bloco principal ('begin...end.').
+}
+program CalculoAnoNascimento;
+
+var
+  minhaIdade, anoNasc: Integer;
+
+// Declaração da função (deve vir antes do begin principal)
+function CalcularAnoNascimento(idade: Integer): Integer;
+begin 
+  CalcularAnoNascimento := 2026 - idade;
+end;
+
+begin 
+  WriteLn('Digite a sua idade:');
+  ReadLn(minhaIdade);
+  
+  anoNasc := CalcularAnoNascimento(minhaIdade);
+  WriteLn('Voce nasceu em: ', anoNasc);
+end.
+
+
+{ ==============================================================================
+  2. PROGRAMA: PREENCHE E EXIBE ARRAY
+  ==============================================================================
+  CORREÇÕES:
+  - 'wirteln' corrigido para 'WriteLn'.
+  - No segundo WriteLn, a concatenação do ponto estava errada: 'i.':'' corrigido 
+    para 'i, ':', '.
+}
+program PreencheExibeArray;
+
+var 
+  alunos: array[1..3] of String;
+  i: Integer;
+
+begin 
+  // 1. Leitura dos nomes
+  for i := 1 to 3 do 
+  begin 
+    WriteLn('Digite o nome do aluno ', i, ':');
+    ReadLn(alunos[i]);
+  end;
+
+  WriteLn('--- Lista de Alunos ---');
+
+  // 2. Exibição dos nomes
+  for i := 1 to 3 do 
+  begin 
+    WriteLn('Aluno na posicao ', i, ': ', alunos[i]);
+  end;
+end.
+
+
+{ ==============================================================================
+  3. PROGRAMA: CALCULO DE MEDIA COM ARRAY
+  ==============================================================================
+  CORREÇÕES:
+  - Faltava a linha 'soma := soma + notas[i];' dentro do laço 'for' para acumular
+    as notas. Sem isso, a média sempre dava zero!
+  - 'edn.' no final corrigido para 'end.'.
+}
+program CalculoMediaArray;
+
+var 
+  notas: array[1..4] of Real;
+  soma, media: Real;
+  i: Integer;
+
+begin 
+  soma := 0; // Zerando o acumulador
+
+  for i := 1 to 4 do 
+  begin 
+    WriteLn('Digite a nota ', i, ':');
+    ReadLn(notas[i]);
+    soma := soma + notas[i]; // FALTAVA ESTA LINHA: soma as notas acumuladas
+  end;
+
+  media := soma / 4;
+
+  WriteLn('Media final do aluno: ', media:0:2);
+end.
+
+
+{ ==============================================================================
+  4. PROGRAMA: MATRIZ (ARRAY 2D)
+  ==============================================================================
+  CORREÇÕES:
+  - Faltava o nome do programa 'program ExemploMatriz;' e a exibição do valor na tela.
+}
+program ExemploMatriz;
+
+var 
+  boletim: array[1..3, 1..4] of Real; // 3 Alunos x 4 Notas
+
+begin 
+  // Atribuindo a nota da 1ª prova do 2º aluno
+  boletim[2, 1] := 8.5;
+
+  WriteLn('Nota do Aluno 2 na Prova 1: ', boletim[2, 1]:0:1);
+end.
+
+
+{ ==============================================================================
+  5. PROGRAMA COMPLETO POO (CLASSE TAluno + PROGRAMA PRINCIPAL)
+  ==============================================================================
+  CORREÇÕES:
+  - 'Taluno - class' corrigido para 'TAluno = class' (uso do '=' ao invés de '-').
+  - Adicionado o operador de atribuição ':=' onde faltava.
+  - No Pascal/Delphi, o programa principal 'program' DEVE vir antes das implementações
+    dos métodos quando tudo está no mesmo arquivo, ou a classe precisa ser declarada
+    corretamente acima do programa.
+}
+program ExemploPOO;
+
+type
+  TAluno = class
+  public
+    Nome: String;
+    Nota1: Real;
+    Nota2: Real;
+
+    function CalcularMedia: Real;
+    procedure ExibirFicha;
+  end;
+
+// Implementação dos métodos da classe
+function TAluno.CalcularMedia: Real;
+begin
+  CalcularMedia := (Nota1 + Nota2) / 2;
+end;
+
+procedure TAluno.ExibirFicha;
+begin 
+  WriteLn('--- Ficha do Aluno ---');
+  WriteLn('Nome: ', Nome);
+  WriteLn('Media: ', CalcularMedia:0:1);
+end;
+
+// Programa Principal
+var 
+  aluno1: TAluno;
+
+begin 
+  // 1. Instanciando o objeto
+  aluno1 := TAluno.Create;
+
+  // 2. Atribuindo valores
+  aluno1.Nome := 'Maria Silva';
+  aluno1.Nota1 := 8.5;
+  aluno1.Nota2 := 9.5;
+
+  // 3. Chamando métodos
+  aluno1.ExibirFicha;
+
+  // 4. Liberando memória
+  aluno1.Free;
+end.
+
+
+{ ==============================================================================
+  6. CLASSE TALUNO COM ENCAPSULAMENTO (PRIVATE/PUBLIC)
+  ==============================================================================
+  CORREÇÕES:
+  - Na checagem do 'if', '(pnota1 >- 0.0)' tinha um erro de digitação no operador. 
+    Corrigido para '>= 0.0'.
+  - No parâmetro do procedimento era 'pnotas1, pnotas2', mas no corpo estava 
+    usando 'pnota1, pnota2' (sem o 's'). Uniformizados para 'pnota1' e 'pnota2'.
+}
+type 
+  TAlunoEncapsulado = class 
+  private 
+    FNota1: Real; 
+    FNota2: Real;
+  public
+    Nome: String;
+
+    procedure DefinirNotas(pNota1, pNota2: Real);
+    function CalcularMedia: Real;
+  end;
+
+procedure TAlunoEncapsulado.DefinirNotas(pNota1, pNota2: Real);
+begin 
+  // Validação da Nota 1 (corrigido operador '>=')
+  if (pNota1 >= 0.0) and (pNota1 <= 10.0) then
+    FNota1 := pNota1 
+  else 
+    WriteLn('Erro: Nota 1 invalida!');
+
+  // Validação da Nota 2
+  if (pNota2 >= 0.0) and (pNota2 <= 10.0) then 
+    FNota2 := pNota2 
+  else 
+    WriteLn('Erro: Nota 2 invalida!');
+end;
+
+function TAlunoEncapsulado.CalcularMedia: Real;
+begin
+  CalcularMedia := (FNota1 + FNota2) / 2;
+end;
+
+
+{ ==============================================================================
+  7. HERANÇA (TPessoa, TAluno e TProfessor)
+  ==============================================================================
+  CÓDIGO CORRETO:
+  Sua estrutura de herança já estava certinha! Apenas ajustada a sintaxe final.
+}
+type
+  TPessoa = class 
+  public
+    Nome: String;
+    CPF: String;
+  end; 
+
+  TAlunoHeranca = class(TPessoa)
+  public
+    Matricula: String;
+    NotaFinal: Real;
+  end;
+
+  TProfessor = class(TPessoa)
+  public
+    Salario: Real;
+    Disciplina: String;
+  end;
