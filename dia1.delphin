@@ -1,0 +1,205 @@
+{program testeinicial;
+
+begin 
+
+
+Writeln('ola! estou pronto para aprender delphin');
+
+
+
+end.
+
+
+
+
+
+
+
+##### tipos de dados em delphin ##### 
+
+
+
+integer = numeros inteiros  10, -5, 2026 
+string = texto inteiros  'maria', 'aprendendo' 
+real = numeros com virgula/ponto 10.5,3.14
+
+
+
+
+program exemplovariavel;
+var 
+
+nome; string;
+idade: integer;
+
+
+
+begin 
+nome := 'carlos';
+idade := 25;
+
+
+writeln('nome:', nome);
+writeln('idade:', idade);
+end. 
+}
+
+
+{program exercicionota;
+var 
+nomealuno: string;
+nota: Real;
+begin 
+
+
+writeln('aluno:', nomealuno);
+writeln('nota:', nota);
+end.}
+
+
+
+{program exemploreadln;
+var
+nomealuno: string;
+notaaluno: real;
+begin 
+
+writeln('digite o nome do aluno');
+readln(nomealuno);
+writeln('aluno cadastrado', nomealuno);
+
+
+writeln('digite a sua nota:');
+readln(notaaluno);
+writeln('aluno nota', notaaluno);
+end.}
+
+
+
+{if notaaluno >= 7.0 then 
+begin 
+writeln('Aluno aprovado!');
+end
+
+else 
+begin
+writeln('aluno em recuperação!');
+end;
+
+
+
+operadores de comparação em deplhin 
+>(maior) 
+<(menor)
+>=(maior ou iqual) 
+<=(menor ou iqual)
+=(iqual)}
+
+
+
+
+{if notaaluno >= 6.0 then 
+begin 
+writeln('aluno aprovado!') ;
+end 
+
+
+else 
+begin 
+writeln('aluno em recuperação:!')
+end;}
+
+
+{if notaaluno >= 6.0 then 
+begin 
+writeln('aluno aprovado:');
+end 
+
+
+else if notaaluno >= 4.0 then 
+begin 
+writeln('aluno em recuperação:');
+end 
+
+else 
+begin 
+writeln('vc esta reprovado:')
+end;}
+
+
+{program exemplofor;
+var 
+i: integer;
+begin 
+
+for i := 1 to 3 do 
+begin
+writeln('repetição numero:', i);
+end;
+end.
+
+
+program ProcessaTurma;
+var
+  i: Integer;
+  nota: Real;
+begin
+  for i := 1 to 3 do
+  begin
+    WriteLn('--- Aluno ', i, ' ---');
+    WriteLn('Digite a nota:');
+    ReadLn(nota);
+    
+    if nota >= 6.0 then
+    begin
+      WriteLn('Resultado: Aprovado! ');
+    end
+    else
+    begin
+      WriteLn('Resultado: Reprovado! ');
+    end;
+  end;
+end.}
+
+{program ExemploWhile;
+var
+  nota: Real;
+begin
+  WriteLn('Digite a nota do aluno (ou -1 para sair):');
+  ReadLn(nota);
+
+  // O laço verifica se a nota é diferente de -1
+  while nota <> -1 do
+  begin
+    if nota >= 6.0 then
+      WriteLn('Aprovado! ')
+    else
+      WriteLn('Reprovado! ');
+
+    WriteLn('Digite a próxima nota (ou -1 para sair):');
+    ReadLn(nota);
+  end;
+
+  WriteLn('Programa encerrado!');
+end.}
+
+
+function somar(a: integer; b: integer): integer;
+begin 
+somar := a + b;
+end;
+
+
+
+
+procedure mesnsagemboavindas(nome: string);
+begin
+writeln('ola',nome,'!seja bem vindo ao delphin:');
+end;
+
+
+function calcularanonascimento(idade: integer): integer;
+begin
+calcularanonascimento := 2026 - idade;
+end;
+ 
